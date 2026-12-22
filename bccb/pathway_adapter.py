@@ -255,8 +255,9 @@ class Pathway:
                 # UniChem's ChEBI ids come back as "CHEBI:58040"; Reactome's
                 # cp.chebi_id is the bare number ("58040"), so strip the
                 # prefix here to make the two sides match.
-                list(v)[0].split(":", 1)[-1]: k
+                chebi_id.split(":", 1)[-1]: k
                 for k, v in unichem.unichem_mapping("drugbank", "chebi").items()
+                for chebi_id in v
             }
 
         t1 = time()
